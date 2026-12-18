@@ -94,6 +94,11 @@ function onMessageForExtraction(messageId) {
  * from - silently, which is what made this worth fixing rather than living with.
  */
 function onSwipe(messageId) {
+    // Portraits still need a redraw, but a disabled tracker owns no rollback.
+    if (!getSettings().statusTracker?.enabled) {
+        onMessageRendered(messageId);
+        return;
+    }
     try {
         const result = rebaseToSwipe(messageId);
         if (!result.rebased && result.reason === 'no base') {
@@ -124,7 +129,7 @@ function onSwipe(messageId) {
  * the numbers did not merely drift after a Regenerate, they stopped moving entirely.
  */
 function onRegenerateStarted(type, _data, dryRun) {
-    if (dryRun || type !== 'regenerate') return;
+    if (dryRun || type !== 'regenerate' || !getSettings().statusTracker?.enabled) return;
     try {
         const messageId = (getContext()?.chat?.length ?? 0) - 1;
         if (messageId < 0) return;
@@ -544,7 +549,7 @@ jQuery(async () => {
         // rather than waiting for whatever their next extraction happens to be.
         eventSource.on(event_types.CHAT_CHANGED, () => {
             try {
-                tidyThreadsOnLoad();
+                if (getSettings().statusTracker?.enabled) tidyThreadsOnLoad();
             } catch (err) {
                 console.error(LOG_PREFIX, 'Thread tidy on load failed', err);
             }

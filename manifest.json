@@ -1,5 +1,5 @@
 {
-    "display_name": "SillyNPC - Character Stylist & Status Tracker",
+    "display_name": "SillyNPC - Visual Fix",
     "loading_order": 100,
     "requires": [],
     "optional": [],
@@ -10,5 +10,5 @@
     "version": "0.7.0",
     "homePage": "https://github.com/BrutalKoala/SillyNPC",
     "auto_update": false,
-    "description": "Styles chat messages by speaker with per-character avatars and colours, and tracks an RPG-style status system (stats, inventory, HUD, player sheet) driven by the AI."
+    "description": "SillyNPC 0.7.0 with disabled-tracker event guards. Keeps portrait styling without running tracker work when the tracker is off."
 }
